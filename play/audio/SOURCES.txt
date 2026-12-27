@@ -1,0 +1,8 @@
+Kenney (www.kenney.nl) CC0 sesleri, diğer oyunlarımızdan kopya (merge-tavern, fist-quarry, moon-janitor). Seçim Gemini dinleyerek yaptı (art/sfx-aday/gemini-degerlendirme.txt):
+mark=fq-click, erase=mj-land (tiz), koala=fq-evolve, wrong=mt-error, star=mt-buy, win=fq-win, click=mt-tap, last=mt-merge_big.
+
+1 Aralık 2026: mark, koala, click, star, last, win ElevenLabs ses efekti üretimiyle değişti (tools/sfx-uret.mjs, istemler orada; ElevenLabs Creator
+aboneliği, ticari kullanım dahil). Her biri 3 denemeden kullanıcı kulakla seçti (art/dinle-sesler.html): mark=3 koala=1 click=2 star=1 last=2 win=1.
+tools/ses-isle.sh ile sessizlik kesildi ve ortalama düzey eskisine eşitlendi; eski Kenney dosyaları art/sfx-eski/.
+wrong ve erase Kenney olarak kaldı (kullanıcı yenilerinden seçmedi). Sesli övgüler (v-*) Gemini TTS olarak kaldı: kullanıcı ElevenLabs'in
+Avustralya aksanlı üç sesi yerine şimdikileri seçti.

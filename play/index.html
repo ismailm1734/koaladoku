@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Koaladoku – Cozy Koala Logic Puzzle</title>
+  <meta name="description" content="Tuck one sleepy koala into every row, column and grove. A free logic puzzle you can play in your browser." />
+  <link rel="icon" href="./img/koala-head.webp" />
+  <script type="module" crossorigin src="./assets/index-D9heLsfj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BlUTCYI5.css">
+</head>
+<body>
+  <div id="app">
+    <section id="game" class="screen" hidden>
+      <header id="top">
+        <button id="btnMap" class="ibtn" aria-label="Levels"></button>
+        <div class="title"><div id="lvlName"></div><div id="worldName"></div></div>
+        <div id="hearts"></div>
+        <button id="btnSettings" class="ibtn" aria-label="Settings"></button>
+      </header>
+      <div id="rules"><div id="count"><img src="./img/koala-head.webp" alt=""><span></span></div><div class="chip" data-r="grove"></div><div class="chip" data-r="line"></div><div class="chip" data-r="touch"></div></div>
+      <div id="tip" hidden><img class="av" src="./img/koala-think.webp" alt=""><div class="txt"></div><button class="ok"></button></div>
+      <main id="stage"><div id="frame"><div id="board"></div></div></main>
+      <div id="controlsHint"></div>
+      <footer id="bar">
+        <!-- Geri Al kaldırıldı (2 Aralık, kullanıcı: Meowdoku'da yok; ✕ tekrar dokununca kalkıyor, yanlış koalanın canını da geri vermiyordu) -->
+        <button id="btnHint" class="tbtn big"><span class="i"></span><span class="l"></span><span class="badge"></span></button>
+        <button id="btnRestart" class="tbtn"><span class="i"></span><span class="l"></span></button>
+      </footer>
+    </section>
+
+    <section id="map" class="screen" hidden>
+      <!-- Ana ekran (13 Aralık, kullanıcı: yalnız o anki bölüm görünsün; Meowdoku sadeliği, Royal Kingdom düğme derinliği).
+           Arka plan koalanın yuvası (Gemini); bölüm yıldızlarıyla süsler açılır (#homeCard). Koala dokununca tepki verir. -->
+      <div id="nest" aria-hidden="true"><div class="nb base"></div><div class="nb deco"></div>
+        <button id="koalaPet" class="pet" tabindex="-1"><img src="./img/koala-sleep.webp" alt="" draggable="false"></button><div class="nb rim"></div><div class="zzz"></div></div>
+      <div class="mtop"><div id="mapHints" class="hchip"></div><span></span><button id="btnMapSettings" class="ibtn" aria-label="Settings"></button></div>
+      <div class="biglogo"><h1>Koala<span>doku</span></h1></div>
+      <div class="hstage">
+        <div class="col l"><button id="clubBtn" class="sbt club"><span class="tile"></span><span class="lab"></span></button>
+          <button id="homeBtn" class="sbt hm"><span class="tile"></span><span class="bdg"></span><span class="lab"></span></button></div>
+        <div class="col r"><button id="album" class="sbt stor"><span class="tile"></span><span class="bdg"></span><span class="lab"></span></button></div>
+      </div>
+      <div class="cta">
+        <button id="btnPlay" class="lvb"><span class="emb"><img src="./img/koala-head.webp" alt=""></span><img class="wing l" src="./img/leaf.webp" alt=""><img class="wing r" src="./img/leaf.webp" alt="">
+          <span class="spk a"></span><span class="spk b"></span><span class="spk c"></span><span class="in"><span class="t"></span><span class="s"></span></span><span class="tag" hidden></span></button>
+        <button id="dailyCard" class="dlb"><img src="./img/koala-think.webp" alt=""><b></b><small></small><span class="go"></span><span class="fix" hidden></span></button>
+      </div>
+    </section>
+
+    <div id="win" class="overlay" hidden>
+      <!-- 13 Aralık (kullanıcı Royal Match / Toon Blast kazanma kartını örnek verdi: okuyacak yazı olmasın): başlık şeridinde
+           yalnız bölüm numarası, köşede kapat (haritaya), krem alanda büyük yıldızlar + albüm parçası + varsa ödül pulu, tek büyük düğme -->
+      <div class="card wcard">
+        <div class="cheer"><img src="./img/koala-happy.webp" alt=""></div>
+        <div class="whead"><h2></h2><button class="wx mapb" aria-label="Map"></button></div>
+        <div class="wbody">
+          <div class="stars"></div>
+          <div class="albp" hidden><div class="tiles ptiles"></div><div class="lbl"></div></div>
+          <div class="extra"></div>
+          <div class="club" hidden></div>
+          <div class="share" hidden><div class="grid"></div><button class="sbtn shareb"></button></div>
+        </div>
+        <div class="row"><button class="pbtn nextb"></button></div>
+        <button class="sbtn goldb" hidden></button>
+        <button class="sbtn hintb" hidden></button>
+      </div>
+    </div>
+    <!-- Tamamlanan koru albümü: dünyanın komik resmi büyük (1 Aralık) -->
+    <!-- Hikâye kutlaması (13 Aralık, Royal Match / Toon Blast "Bölümün kilidi açıldı" gibi): ışınlar, konfeti, kurdeleli hikâye kartı -->
+    <div id="albumShow" class="overlay celeb" hidden>
+      <div class="rays"></div>
+      <h2 class="ctitle"></h2>
+      <div class="cbox"></div>
+      <p class="sub"></p>
+      <button class="cta okb"></button>
+    </div>
+    <!-- Koala Hikâyeleri (13 Aralık, Royal Match "Alanlar" / Toon Blast bölüm listesi gibi): büyük hikâye kartları alt alta, en yeni üstte -->
+    <div id="gallery" class="overlay sheet" hidden>
+      <div class="shead"><button class="ibtn closeb" aria-label="Close"></button><h2></h2><span></span></div>
+      <div class="list"></div>
+    </div>
+    <!-- Koala yuvası: yıldızla açılan süsler (13 Aralık) -->
+    <div id="homeCard" class="overlay" hidden>
+      <div class="card hcard"><div class="cheer"><img src="./img/koala-happy.webp" alt=""></div><h2></h2><p class="sub"></p><p class="have"></p>
+        <div class="dlist"></div><div class="row"><button class="sbtn closeb"></button></div></div>
+    </div>
+    <!-- Koala Kulübü haritadan (2 Aralık): bugünün günlük bulmacasında kulüp koalalarının süreleri; çözdüysen sen de listede -->
+    <div id="clubShow" class="overlay" hidden>
+      <div class="card"><div class="club"></div><div class="row"><button class="sbtn closeb"></button><button class="pbtn playb"></button></div></div>
+    </div>
+    <div id="fail" class="overlay" hidden>
+      <div class="card">
+        <div class="angry"></div>
+        <h2></h2>
+        <p class="sub"></p>
+        <div class="row"><button class="sbtn retryb"></button><button class="pbtn adb"></button></div>
+      </div>
+    </div>
+    <div id="ask" class="overlay" hidden>
+      <div class="card">
+        <div class="angry"></div>
+        <h2></h2>
+        <p class="sub"></p>
+        <div class="row"><button class="sbtn gob"></button><button class="pbtn stayb"></button></div>
+      </div>
+    </div>
+    <div id="settings" class="overlay" hidden>
+      <div class="card">
+        <h2></h2>
+        <div class="opt" data-k="sound"><div><div class="nm"></div><div class="ds"></div></div><button class="toggle" aria-pressed="true"><i></i></button></div>
+        <div class="opt" data-k="lang"><div><div class="nm"></div><div class="ds"></div></div><span class="lng"></span></div>
+        <div class="row"><button class="pbtn closeb"></button></div>
+      </div>
+    </div>
+    <div id="fakead" hidden><div class="box"><div class="lbl">Ad</div><div class="bar"><i></i></div></div></div>
+    <div id="toast" hidden></div>
+    <div id="banner" hidden></div>
+    <div id="leaves"></div>
+  </div>
+</body>
+</html>
